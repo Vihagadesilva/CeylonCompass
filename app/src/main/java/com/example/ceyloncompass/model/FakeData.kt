@@ -98,6 +98,28 @@ object FakeData {
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/arugam_bay",
             rating = 4.8,
             category = "Beaches"
+        ),
+        TravelPlace(
+            id = 9,
+            name = "Cinnamon Grand Colombo",
+            description = "A luxury 5-star hotel offering premium accommodation, multiple dining options, and an award-winning spa.",
+            location = "Colombo",
+            imageUrl = "android.resource://com.example.ceyloncompass/drawable/ella_rock",
+            rating = 4.7,
+            category = "Accommodation",
+            latitude = 6.9172,
+            longitude = 79.8486
+        ),
+        TravelPlace(
+            id = 10,
+            name = "Heritance Kandalama",
+            description = "An eco-friendly hotel designed by Geoffrey Bawa, blending seamlessly into the surrounding jungle and overlooking the Sigiriya rock.",
+            location = "Dambulla",
+            imageUrl = "android.resource://com.example.ceyloncompass/drawable/sigiriya",
+            rating = 4.8,
+            category = "Accommodation",
+            latitude = 7.8860,
+            longitude = 80.7077
         )
     )
 

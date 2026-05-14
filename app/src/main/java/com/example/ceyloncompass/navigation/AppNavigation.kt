@@ -7,12 +7,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.ceyloncompass.screens.*
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
 fun AppNavigation(navController: NavHostController) {
+    val currentUser = FirebaseAuth.getInstance().currentUser
+    val startDestination = if (currentUser != null) BottomNavItem.Home.route else Screen.Welcome.route
+
     NavHost(
         navController = navController,
-        startDestination = Screen.Welcome.route
+        startDestination = startDestination
     ) {
         // Welcome Screen
         composable(route = Screen.Welcome.route) {
@@ -29,13 +33,42 @@ fun AppNavigation(navController: NavHostController) {
         composable(route = Screen.Login.route) {
             LoginScreen(
                 onLoginSuccess = {
-                    navController.navigate(BottomNavItem.Home.route) {
+                    navController.navigate(Screen.TwoFactorAuth.route) {
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }
                 },
                 onSkipLogin = {
                     navController.navigate(BottomNavItem.Home.route) {
                         popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                },
+                onSignUpClick = {
+                    navController.navigate(Screen.SignUp.route)
+                }
+            )
+        }
+
+        // Sign Up Screen
+        composable(route = Screen.SignUp.route) {
+            SignUpScreen(
+                onSignUpSuccess = {
+                    navController.navigate(Screen.TwoFactorAuth.route) {
+                        popUpTo(Screen.SignUp.route) { inclusive = true }
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                },
+                onNavigateToLogin = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        // Two Factor Auth Screen
+        composable(route = Screen.TwoFactorAuth.route) {
+            TwoFactorAuthScreen(
+                onVerificationSuccess = {
+                    navController.navigate(BottomNavItem.Home.route) {
+                        popUpTo(Screen.TwoFactorAuth.route) { inclusive = true }
                     }
                 }
             )
@@ -54,8 +87,8 @@ fun AppNavigation(navController: NavHostController) {
             )
         }
         
-        // Main Screen with Bottom Navigation - Explore Tab
-        composable(route = BottomNavItem.Explore.route) {
+        // Main Screen with Bottom Navigation - Accommodations Tab
+        composable(route = BottomNavItem.Accommodations.route) {
             MainScreen(
                 navController = navController,
                 onCategoryClick = { category ->
@@ -82,6 +115,19 @@ fun AppNavigation(navController: NavHostController) {
         
         // Main Screen with Bottom Navigation - Saved Tab
         composable(route = BottomNavItem.Saved.route) {
+            MainScreen(
+                navController = navController,
+                onCategoryClick = { category ->
+                    navController.navigate(Screen.CategoryList.createRoute(category))
+                },
+                onPlaceClick = { placeId ->
+                    navController.navigate(Screen.PlaceDetail.createRoute(placeId))
+                }
+            )
+        }
+        
+        // Main Screen with Bottom Navigation - Profile Tab
+        composable(route = BottomNavItem.Profile.route) {
             MainScreen(
                 navController = navController,
                 onCategoryClick = { category ->

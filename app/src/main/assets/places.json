@@ -1,0 +1,113 @@
+{
+  "places": [
+    {
+      "id": 1,
+      "name": "Sigiriya Rock Fortress",
+      "description": "An ancient rock fortress and palace ruin located in the heart of Sri Lanka. This UNESCO World Heritage Site features spectacular frescoes, mirror walls, and breathtaking views from the summit. Known as the 'Lion Rock', it's one of the best preserved examples of ancient urban planning. The complex includes gardens, ponds, and other structures that showcase the sophistication of ancient Sri Lankan civilization.",
+      "location": "Matale District, Central Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/sigiriya",
+      "rating": 4.8,
+      "category": "Heritage",
+      "latitude": 7.9570,
+      "longitude": 80.7603
+    },
+    {
+      "id": 2,
+      "name": "Ella Rock",
+      "description": "A scenic hiking destination offering panoramic views of the surrounding tea plantations and mountains. The trek takes you through lush greenery, local villages, and railway tracks. At the summit, witness stunning 360-degree views of Ella Gap, Little Adam's Peak, and the verdant valleys below. Perfect for sunrise or sunset hiking.",
+      "location": "Ella, Uva Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/ella_rock",
+      "rating": 4.6,
+      "category": "Heritage",
+      "latitude": 6.8667,
+      "longitude": 81.0466
+    },
+    {
+      "id": 3,
+      "name": "Mirissa Beach",
+      "description": "A stunning crescent-shaped beach known for golden sands, turquoise waters, and world-class whale watching opportunities. This tranquil paradise is perfect for swimming, surfing, and snorkeling. The shallow waters make it ideal for families, while the vibrant nightlife attracts backpackers. From November to April, witness majestic blue whales and dolphins.",
+      "location": "Mirissa, Southern Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/mirissa_beach",
+      "rating": 4.7,
+      "category": "Beaches",
+      "latitude": 5.9483,
+      "longitude": 80.4716
+    },
+    {
+      "id": 4,
+      "name": "Galle Fort",
+      "description": "A 16th-century Portuguese fortress later fortified by the Dutch, blending European architecture with South Asian traditions. Walk along the historic ramparts, explore Dutch colonial buildings, boutique shops, cafes, and museums. The lighthouse offers spectacular ocean views, while the narrow streets reveal hidden courtyards and colonial charm.",
+      "location": "Galle, Southern Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/galle_fort",
+      "rating": 4.9,
+      "category": "Heritage"
+    },
+    {
+      "id": 5,
+      "name": "Yala National Park",
+      "description": "Sri Lanka's most visited wildlife sanctuary, famous for having one of the highest leopard densities in the world. Spot elephants, sloth bears, crocodiles, and over 200 bird species across diverse ecosystems ranging from monsoon forests to lagoons. The park spans nearly 1,000 square kilometers and offers unforgettable safari experiences at dawn and dusk.",
+      "location": "Southern Province & Uva Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/yala_national",
+      "rating": 4.7,
+      "category": "Wildlife"
+    },
+    {
+      "id": 6,
+      "name": "Unawatuna Beach",
+      "description": "A picturesque bay with calm, crystal-clear waters protected by a reef, making it perfect for swimming and snorkeling. Lined with palm trees and local restaurants, it's consistently ranked among the world's best beaches. Ideal for water sports, diving, and simply relaxing on the golden sands while enjoying fresh seafood.",
+      "location": "Galle District, Southern Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/unawatuna_beach",
+      "rating": 4.5,
+      "category": "Beaches"
+    },
+    {
+      "id": 7,
+      "name": "Udawalawe National Park",
+      "description": "A premier destination for observing wild Asian elephants in their natural habitat. The park's open grasslands and sparse forest provide excellent wildlife viewing opportunities. Besides elephants, spot water buffalo, crocodiles, sambar deer, and numerous bird species. The adjacent Elephant Transit Home rehabilitates orphaned elephant calves.",
+      "location": "Sabaragamuwa and Uva Provinces",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/udawalawe_national",
+      "rating": 4.6,
+      "category": "Wildlife"
+    },
+    {
+      "id": 8,
+      "name": "Arugam Bay",
+      "description": "One of the top surfing destinations in the world, featuring a crescent-shaped bay with consistent waves perfect for all skill levels. Beyond surfing, enjoy pristine beaches, lagoon tours, wildlife safaris to nearby Kumana National Park, and laid-back beach culture. The best surf season is from April to October.",
+      "location": "Ampara District, Eastern Province",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/arugam_bay",
+      "rating": 4.8,
+      "category": "Beaches"
+    },
+    {
+      "id": 8,
+      "name": "Ministry of Crab",
+      "description": "A world-renowned restaurant located in the historic Dutch Hospital complex, famous for serving Sri Lanka's iconic lagoon crabs.",
+      "location": "Colombo",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/ministry_of_crab",
+      "rating": 4.5,
+      "category": "Food"
+    },
+    {
+      "id": 9,
+      "name": "Cinnamon Grand Colombo",
+      "description": "A luxury 5-star hotel offering premium accommodation, multiple dining options, and an award-winning spa.",
+      "location": "Colombo",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/ella_rock",
+      "rating": 4.7,
+      "category": "Accommodation",
+      "latitude": 6.9172,
+      "longitude": 79.8486
+    },
+    {
+      "id": 10,
+      "name": "Heritance Kandalama",
+      "description": "An eco-friendly hotel designed by Geoffrey Bawa, blending seamlessly into the surrounding jungle and overlooking the Sigiriya rock.",
+      "location": "Dambulla",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/sigiriya",
+      "rating": 4.8,
+      "category": "Accommodation",
+      "latitude": 7.8860,
+      "longitude": 80.7077
+    }
+  ]
+}

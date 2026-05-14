@@ -25,15 +25,33 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.ceyloncompass.model.FakeData
 import com.example.ceyloncompass.model.TravelPlace
-
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ceyloncompass.viewmodel.HomeViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.material.icons.filled.Search
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onCategoryClick: (String) -> Unit,
     onPlaceClick: (Int) -> Unit,
     onSavedPlacesClick: () -> Unit,
-    paddingValues: PaddingValues = PaddingValues(0.dp)
+    paddingValues: PaddingValues = PaddingValues(0.dp),
+    viewModel: HomeViewModel = viewModel()
 ) {
+    val places by viewModel.places.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val categories = places.map { it.category }.distinct()
+    var searchQuery by remember { mutableStateOf("") }
+    val filteredPlaces = places.filter { 
+        it.name.contains(searchQuery, ignoreCase = true) || 
+        it.location.contains(searchQuery, ignoreCase = true) ||
+        it.category.contains(searchQuery, ignoreCase = true)
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -65,6 +83,24 @@ fun HomeScreen(
                 .padding(paddingValues)
                 .padding(innerPadding)
         ) {
+            // Search Bar
+            item {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    placeholder = { Text("Search destinations, food, categories...") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                    )
+                )
+            }
+            
             // Categories Section
             item {
                 Text(
@@ -81,7 +117,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(horizontal = 16.dp)
                 ) {
-                    items(FakeData.categories) { category ->
+                    items(categories) { category ->
                         CategoryCard(
                             category = category,
                             onClick = { onCategoryClick(category) }
@@ -102,14 +138,21 @@ fun HomeScreen(
                 )
             }
             
-            // Popular Places List
-            items(FakeData.sriLankanPlaces) { place ->
-                PopularPlaceCard(
-                    place = place,
-                    onClick = { onPlaceClick(place.id) }
-                )
+            if (isLoading) {
+                item {
+                    Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                }
+            } else {
+                // Popular Places List
+                items(filteredPlaces) { place ->
+                    PopularPlaceCard(
+                        place = place,
+                        onClick = { onPlaceClick(place.id) }
+                    )
+                }
             }
-            
             item {
                 Spacer(modifier = Modifier.height(16.dp))
             }

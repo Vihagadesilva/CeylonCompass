@@ -1,5 +1,9 @@
 package com.example.ceyloncompass.screens
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -12,6 +16,21 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.ceyloncompass.navigation.BottomNavItem
 import com.example.ceyloncompass.navigation.bottomNavItems
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
+import com.example.ceyloncompass.util.NetworkConnectivityObserver
+import com.example.ceyloncompass.util.ConnectivityStatus
 
 @Composable
 fun MainScreen(
@@ -22,7 +41,29 @@ fun MainScreen(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     
+    val context = LocalContext.current
+    val connectivityObserver = remember { NetworkConnectivityObserver(context) }
+    val networkStatus by connectivityObserver.observe().collectAsState(initial = ConnectivityStatus.Available)
+    val isOffline = networkStatus != ConnectivityStatus.Available
+    
     Scaffold(
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {
+                    val intent = Intent(Intent.ACTION_DIAL).apply {
+                        data = Uri.parse("tel:1912") // 1912 is Sri Lanka Tourist Police
+                    }
+                    context.startActivity(intent)
+                },
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Call,
+                    contentDescription = "Emergency Tourist Police"
+                )
+            }
+        },
         bottomBar = {
             NavigationBar(
                 containerColor = MaterialTheme.colorScheme.surface,
@@ -71,50 +112,89 @@ fun MainScreen(
                 }
             }
         }
-    ) { paddingValues ->
-        // Content area - shows the current screen
-        when (currentDestination?.route) {
-            BottomNavItem.Home.route -> {
-                HomeScreen(
-                    onCategoryClick = onCategoryClick,
-                    onPlaceClick = onPlaceClick,
-                    onSavedPlacesClick = {
-                        navController.navigate(BottomNavItem.Saved.route)
-                    },
-                    paddingValues = paddingValues
-                )
+    )
+    { paddingValues ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            // Content area - shows the current screen
+            when (currentDestination?.route) {
+                BottomNavItem.Home.route -> {
+                    HomeScreen(
+                        onCategoryClick = onCategoryClick,
+                        onPlaceClick = onPlaceClick,
+                        onSavedPlacesClick = {
+                            navController.navigate(BottomNavItem.Saved.route)
+                        },
+                        paddingValues = paddingValues
+                    )
+                }
+
+                BottomNavItem.Accommodations.route -> {
+                    AccommodationsScreen(
+                        onPlaceClick = onPlaceClick,
+                        paddingValues = paddingValues
+                    )
+                }
+
+                BottomNavItem.Food.route -> {
+                    FoodSpotsScreen(
+                        paddingValues = paddingValues
+                    )
+                }
+
+                BottomNavItem.Saved.route -> {
+                    SavedPlacesScreen(
+                        onBackClick = {
+                            navController.popBackStack()
+                        },
+                        onPlaceClick = onPlaceClick,
+                        showBackButton = false,
+                        paddingValues = paddingValues
+                    )
+                }
+
+                BottomNavItem.Profile.route -> {
+                    ProfileScreen(
+                        paddingValues = paddingValues,
+                        onNavigateToLogin = {
+                            navController.navigate(com.example.ceyloncompass.navigation.Screen.Login.route)
+                        }
+                    )
+                }
+
+                else -> {
+                    // Default to Home if route is not recognized
+                    HomeScreen(
+                        onCategoryClick = onCategoryClick,
+                        onPlaceClick = onPlaceClick,
+                        onSavedPlacesClick = {
+                            navController.navigate(BottomNavItem.Saved.route)
+                        },
+                        paddingValues = paddingValues
+                    )
+                }
             }
-            BottomNavItem.Explore.route -> {
-                ExploreScreen(
-                    onCategoryClick = onCategoryClick,
-                    paddingValues = paddingValues
-                )
-            }
-            BottomNavItem.Food.route -> {
-                FoodSpotsScreen(
-                    paddingValues = paddingValues
-                )
-            }
-            BottomNavItem.Saved.route -> {
-                SavedPlacesScreen(
-                    onBackClick = {
-                        navController.popBackStack()
-                    },
-                    onPlaceClick = onPlaceClick,
-                    showBackButton = false,
-                    paddingValues = paddingValues
-                )
-            }
-            else -> {
-                // Default to Home if route is not recognized
-                HomeScreen(
-                    onCategoryClick = onCategoryClick,
-                    onPlaceClick = onPlaceClick,
-                    onSavedPlacesClick = {
-                        navController.navigate(BottomNavItem.Saved.route)
-                    },
-                    paddingValues = paddingValues
-                )
+
+            // Offline Banner
+            AnimatedVisibility(
+                visible = isOffline,
+                enter = expandVertically(),
+                exit = shrinkVertically(),
+                modifier = Modifier.align(Alignment.TopCenter)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFFE53935))
+                        .padding(vertical = 4.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "You are offline. Showing offline data.",
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }

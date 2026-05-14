@@ -23,6 +23,10 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.ceyloncompass.model.FakeData
 import com.example.ceyloncompass.model.TravelPlace
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ceyloncompass.viewmodel.SavedPlacesViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,10 +34,10 @@ fun SavedPlacesScreen(
     onBackClick: () -> Unit,
     onPlaceClick: (Int) -> Unit,
     showBackButton: Boolean = true,
-    paddingValues: PaddingValues = PaddingValues(0.dp)
+    paddingValues: PaddingValues = PaddingValues(0.dp),
+    viewModel: SavedPlacesViewModel = viewModel()
 ) {
-    // Simulated saved places (first 3 places from FakeData)
-    val savedPlaces = FakeData.sriLankanPlaces.take(3)
+    val savedPlaces by viewModel.savedPlaces.collectAsState()
     
     Scaffold(
         topBar = {

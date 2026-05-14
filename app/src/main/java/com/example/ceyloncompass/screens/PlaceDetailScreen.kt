@@ -22,27 +22,91 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.ceyloncompass.model.FakeData
 import com.example.ceyloncompass.model.TravelPlace
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ceyloncompass.viewmodel.SavedPlacesViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
+import android.location.Location
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.example.ceyloncompass.util.LocationObserver
+import kotlin.math.roundToInt
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Phone
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlaceDetailScreen(
     itemId: Int,
     onBackClick: () -> Unit,
-    onBookNow: () -> Unit
+    onBookNow: () -> Unit,
+    viewModel: SavedPlacesViewModel = viewModel()
 ) {
     val place = FakeData.getPlaceById(itemId)
+    val isSaved by viewModel.isPlaceSaved(itemId).collectAsState(initial = false)
+    
+    val context = LocalContext.current
+    var hasLocationPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        )
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = { isGranted -> hasLocationPermission = isGranted }
+    )
+
+    LaunchedEffect(Unit) {
+        if (!hasLocationPermission) {
+            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+    }
+
+    val locationObserver = remember { LocationObserver(context) }
+    val userLocation by produceState<Location?>(initialValue = null, hasLocationPermission) {
+        if (hasLocationPermission) {
+            locationObserver.getLocationFlow().collect { value = it }
+        }
+    }
     
     if (place == null) {
-        // Handle case when place is not found
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "Place not found",
-                fontSize = 18.sp,
-                color = MaterialTheme.colorScheme.error
-            )
+        // Handle case when place is not found with a proper back button
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text("Error") },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
+                    }
+                )
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Place not found",
+                    fontSize = 18.sp,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
         return
     }
@@ -50,12 +114,26 @@ fun PlaceDetailScreen(
     Scaffold(
         floatingActionButton = {
             ExtendedFloatingActionButton(
-                onClick = onBookNow,
+                onClick = {
+                    // This opens the Google Maps business listing profile with reviews, photos, and a directions button
+                    val query = Uri.encode("${place.name}, ${place.location}")
+                    val uri = Uri.parse("geo:0,0?q=$query")
+                    val mapIntent = Intent(Intent.ACTION_VIEW, uri)
+                    mapIntent.setPackage("com.google.android.apps.maps")
+                    if (mapIntent.resolveActivity(context.packageManager) != null) {
+                        context.startActivity(mapIntent)
+                    } else {
+                        val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/?api=1&query=$query"))
+                        context.startActivity(browserIntent)
+                    }
+                },
                 containerColor = MaterialTheme.colorScheme.tertiary,
                 contentColor = Color.White
             ) {
+                Icon(imageVector = Icons.Default.LocationOn, contentDescription = "Directions")
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Book Now",
+                    text = "Get Directions",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -105,11 +183,30 @@ fun PlaceDetailScreen(
                             color = Color.White.copy(alpha = 0.9f),
                             shape = CircleShape
                         )
+                        .align(Alignment.TopStart)
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back",
                         tint = Color.Black
+                    )
+                }
+                
+                // Favorite Button
+                IconButton(
+                    onClick = { viewModel.toggleSavePlace(place, isSaved) },
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .background(
+                            color = Color.White.copy(alpha = 0.9f),
+                            shape = CircleShape
+                        )
+                        .align(Alignment.TopEnd)
+                ) {
+                    Icon(
+                        imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                        contentDescription = "Favorite",
+                        tint = if (isSaved) Color.Red else Color.Black
                     )
                 }
             }
@@ -134,6 +231,39 @@ fun PlaceDetailScreen(
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
                 )
+                
+                // Distance
+                if (userLocation != null && place.latitude != 0.0) {
+                    val placeLocation = Location("").apply {
+                        latitude = place.latitude
+                        longitude = place.longitude
+                    }
+                    val distanceKm = (userLocation!!.distanceTo(placeLocation) / 1000).roundToInt()
+                    Text(
+                        text = "$distanceKm km away from your location",
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                
+                // Dial Pad Intent for Food and Accommodations
+                if (place.category == "Food" || place.category == "Accommodation") {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = {
+                            val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+                                data = Uri.parse("tel:+94112345678")
+                            }
+                            context.startActivity(dialIntent)
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
+                    ) {
+                        Icon(imageVector = Icons.Default.Phone, contentDescription = "Call")
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Call for Reservation")
+                    }
+                }
                 
                 Spacer(modifier = Modifier.height(16.dp))
                 

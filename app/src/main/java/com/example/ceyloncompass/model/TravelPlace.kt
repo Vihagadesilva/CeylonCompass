@@ -7,5 +7,7 @@ data class TravelPlace(
     val location: String,
     val imageUrl: String,
     val rating: Double,
-    val category: String
+    val category: String,
+    val latitude: Double = 0.0,
+    val longitude: Double = 0.0
 )

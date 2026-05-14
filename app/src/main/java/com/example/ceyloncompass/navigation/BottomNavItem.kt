@@ -4,11 +4,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Place
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class BottomNavItem(
@@ -24,11 +26,11 @@ sealed class BottomNavItem(
         unselectedIcon = Icons.Outlined.Home
     )
     
-    object Explore : BottomNavItem(
-        route = "explore",
-        title = "Explore",
-        selectedIcon = Icons.Filled.Search,
-        unselectedIcon = Icons.Outlined.Search
+    object Accommodations : BottomNavItem(
+        route = "accommodations",
+        title = "Stays",
+        selectedIcon = Icons.Filled.Star,
+        unselectedIcon = Icons.Outlined.Star
     )
     
     object Food : BottomNavItem(
@@ -44,11 +46,19 @@ sealed class BottomNavItem(
         selectedIcon = Icons.Filled.Favorite,
         unselectedIcon = Icons.Outlined.FavoriteBorder
     )
+    
+    object Profile : BottomNavItem(
+        route = "profile",
+        title = "Profile",
+        selectedIcon = Icons.Filled.Person,
+        unselectedIcon = Icons.Outlined.Person
+    )
 }
 
 val bottomNavItems = listOf(
     BottomNavItem.Home,
-    BottomNavItem.Explore,
+    BottomNavItem.Accommodations,
     BottomNavItem.Food,
-    BottomNavItem.Saved
+    BottomNavItem.Saved,
+    BottomNavItem.Profile
 )

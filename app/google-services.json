@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "24168200311",
+    "project_id": "ceyloncompass-2b22b",
+    "storage_bucket": "ceyloncompass-2b22b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:24168200311:android:a8e3d69a2b9c88f8fcae72",
+        "android_client_info": {
+          "package_name": "com.example.ceyloncompass"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "24168200311-tt6l8l7t34oags2aqq9ereh8j798084q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ceyloncompass",
+            "certificate_hash": "4266d58c2d4a1db2cfc756d19edaf7dcf074efc0"
+          }
+        },
+        {
+          "client_id": "24168200311-7dg9u1n86lbs5kiqcfib2063bflks1v7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLFpXVraZVfE44fsHccBiilnwv_xgi5qQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "24168200311-7dg9u1n86lbs5kiqcfib2063bflks1v7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
