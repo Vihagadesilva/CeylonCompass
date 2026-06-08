@@ -4,9 +4,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    // Using a placeholder base URL. 
-    // You should host your places.json on GitHub Gists or mockapi.io and replace this.
-    private const val BASE_URL = "https://raw.githubusercontent.com/YourUsername/YourRepo/main/"
+    // Using JSONBlob to host the external JSON file
+    private const val BASE_URL = "https://jsonblob.com/api/jsonBlob/"
 
     val apiService: TravelApiService by lazy {
         Retrofit.Builder()

@@ -6,7 +6,7 @@ import retrofit2.http.GET
 data class PlacesResponse(val places: List<TravelPlace>)
 
 interface TravelApiService {
-    // You can replace this with a real API or a GitHub Gist raw URL
-    @GET("places.json") 
+    // Fetching the hosted external JSON file
+    @GET("019ea2e4-ec1f-717c-8f0d-50e7f522a97d") 
     suspend fun getPlaces(): PlacesResponse
 }

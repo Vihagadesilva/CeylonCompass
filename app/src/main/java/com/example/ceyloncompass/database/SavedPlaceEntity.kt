@@ -1,13 +1,12 @@
 package com.example.ceyloncompass.database
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import com.example.ceyloncompass.model.TravelPlace
 
-@Entity(tableName = "saved_places")
+@Entity(tableName = "saved_places", primaryKeys = ["id", "userId"])
 data class SavedPlaceEntity(
-    @PrimaryKey
     val id: Int,
+    val userId: String,
     val name: String,
     val description: String,
     val location: String,
@@ -32,9 +31,10 @@ fun SavedPlaceEntity.toTravelPlace(): TravelPlace {
     )
 }
 
-fun TravelPlace.toSavedPlaceEntity(): SavedPlaceEntity {
+fun TravelPlace.toSavedPlaceEntity(userId: String): SavedPlaceEntity {
     return SavedPlaceEntity(
         id = id,
+        userId = userId,
         name = name,
         description = description,
         location = location,

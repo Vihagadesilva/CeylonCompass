@@ -51,7 +51,7 @@ class GoogleAuthClient(
             null
         } catch (e: GetCredentialException) {
             e.printStackTrace()
-            null
+            throw Exception("Auth Error: ${e.message}")
         } catch (e: CancellationException) {
             throw e // Propagate coroutine cancellation
         }

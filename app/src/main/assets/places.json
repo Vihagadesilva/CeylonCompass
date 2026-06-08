@@ -40,7 +40,9 @@
       "location": "Galle, Southern Province",
       "imageUrl": "android.resource://com.example.ceyloncompass/drawable/galle_fort",
       "rating": 4.9,
-      "category": "Heritage"
+      "category": "Heritage",
+      "latitude": 6.0328,
+      "longitude": 80.2168
     },
     {
       "id": 5,
@@ -49,7 +51,9 @@
       "location": "Southern Province & Uva Province",
       "imageUrl": "android.resource://com.example.ceyloncompass/drawable/yala_national",
       "rating": 4.7,
-      "category": "Wildlife"
+      "category": "Wildlife",
+      "latitude": 6.3758,
+      "longitude": 81.5204
     },
     {
       "id": 6,
@@ -58,7 +62,9 @@
       "location": "Galle District, Southern Province",
       "imageUrl": "android.resource://com.example.ceyloncompass/drawable/unawatuna_beach",
       "rating": 4.5,
-      "category": "Beaches"
+      "category": "Beaches",
+      "latitude": 6.0123,
+      "longitude": 80.2464
     },
     {
       "id": 7,
@@ -67,7 +73,9 @@
       "location": "Sabaragamuwa and Uva Provinces",
       "imageUrl": "android.resource://com.example.ceyloncompass/drawable/udawalawe_national",
       "rating": 4.6,
-      "category": "Wildlife"
+      "category": "Wildlife",
+      "latitude": 6.4355,
+      "longitude": 80.8876
     },
     {
       "id": 8,
@@ -76,23 +84,27 @@
       "location": "Ampara District, Eastern Province",
       "imageUrl": "android.resource://com.example.ceyloncompass/drawable/arugam_bay",
       "rating": 4.8,
-      "category": "Beaches"
+      "category": "Beaches",
+      "latitude": 6.8406,
+      "longitude": 81.8262
     },
     {
-      "id": 8,
+      "id": 11,
       "name": "Ministry of Crab",
       "description": "A world-renowned restaurant located in the historic Dutch Hospital complex, famous for serving Sri Lanka's iconic lagoon crabs.",
       "location": "Colombo",
-      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/ministry_of_crab",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/ministry_of_crabs",
       "rating": 4.5,
-      "category": "Food"
+      "category": "Food",
+      "latitude": 6.9333,
+      "longitude": 79.8433
     },
     {
       "id": 9,
       "name": "Cinnamon Grand Colombo",
       "description": "A luxury 5-star hotel offering premium accommodation, multiple dining options, and an award-winning spa.",
       "location": "Colombo",
-      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/ella_rock",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/new_cinn",
       "rating": 4.7,
       "category": "Accommodation",
       "latitude": 6.9172,
@@ -103,11 +115,22 @@
       "name": "Heritance Kandalama",
       "description": "An eco-friendly hotel designed by Geoffrey Bawa, blending seamlessly into the surrounding jungle and overlooking the Sigiriya rock.",
       "location": "Dambulla",
-      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/sigiriya",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/heri",
       "rating": 4.8,
       "category": "Accommodation",
       "latitude": 7.8860,
       "longitude": 80.7077
+    },
+    {
+      "id": 12,
+      "name": "Shangri-La Colombo",
+      "description": "A luxurious 5-star hotel in the heart of the city, offering stunning views of the Indian Ocean, premium dining, and world-class amenities.",
+      "location": "Colombo",
+      "imageUrl": "android.resource://com.example.ceyloncompass/drawable/new_place",
+      "rating": 4.9,
+      "category": "Accommodation",
+      "latitude": 6.9288,
+      "longitude": 79.8430
     }
   ]
 }

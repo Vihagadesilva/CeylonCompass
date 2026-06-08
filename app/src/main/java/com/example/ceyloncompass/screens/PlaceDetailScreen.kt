@@ -24,6 +24,8 @@ import com.example.ceyloncompass.model.FakeData
 import com.example.ceyloncompass.model.TravelPlace
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ceyloncompass.viewmodel.SavedPlacesViewModel
+import com.example.ceyloncompass.viewmodel.WeatherViewModel
+import com.example.ceyloncompass.viewmodel.HomeViewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.material.icons.filled.Favorite
@@ -53,10 +55,22 @@ fun PlaceDetailScreen(
     itemId: Int,
     onBackClick: () -> Unit,
     onBookNow: () -> Unit,
-    viewModel: SavedPlacesViewModel = viewModel()
+    viewModel: SavedPlacesViewModel = viewModel(),
+    weatherViewModel: WeatherViewModel = viewModel(),
+    homeViewModel: HomeViewModel = viewModel()
 ) {
-    val place = FakeData.getPlaceById(itemId)
+    val places by homeViewModel.places.collectAsState()
+    val place = places.find { it.id == itemId } ?: FakeData.getPlaceById(itemId)
     val isSaved by viewModel.isPlaceSaved(itemId).collectAsState(initial = false)
+    
+    val weather by weatherViewModel.weather.collectAsState()
+    val isWeatherLoading by weatherViewModel.isLoading.collectAsState()
+
+    LaunchedEffect(place?.id) {
+        if (place != null && place.latitude != 0.0 && place.longitude != 0.0) {
+            weatherViewModel.fetchWeather(place.latitude, place.longitude)
+        }
+    }
     
     val context = LocalContext.current
     var hasLocationPermission by remember {
@@ -209,6 +223,31 @@ fun PlaceDetailScreen(
                         tint = if (isSaved) Color.Red else Color.Black
                     )
                 }
+                
+                // Live Weather Badge (Top Center)
+                if (place.latitude != 0.0 && place.longitude != 0.0) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .padding(top = 24.dp)
+                            .background(
+                                color = Color.Black.copy(alpha = 0.6f),
+                                shape = RoundedCornerShape(20.dp)
+                            )
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        if (isWeatherLoading) {
+                            Text("☁️ Loading...", color = Color.White, fontSize = 14.sp)
+                        } else if (weather != null) {
+                            Text(
+                                text = "☁️ ${weather!!.temperature}°C | ${weather!!.windspeed} km/h",
+                                color = Color.White,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
             }
             
             // Details Section
@@ -238,9 +277,10 @@ fun PlaceDetailScreen(
                         latitude = place.latitude
                         longitude = place.longitude
                     }
-                    val distanceKm = (userLocation!!.distanceTo(placeLocation) / 1000).roundToInt()
+                    val distanceKm = userLocation!!.distanceTo(placeLocation) / 1000f
+                    val formattedDistance = String.format("%.1f", distanceKm)
                     Text(
-                        text = "$distanceKm km away from your location",
+                        text = "$formattedDistance km away from your location",
                         fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold

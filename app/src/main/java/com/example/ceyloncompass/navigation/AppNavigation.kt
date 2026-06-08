@@ -33,7 +33,7 @@ fun AppNavigation(navController: NavHostController) {
         composable(route = Screen.Login.route) {
             LoginScreen(
                 onLoginSuccess = {
-                    navController.navigate(Screen.TwoFactorAuth.route) {
+                    navController.navigate(BottomNavItem.Home.route) {
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }
                 },
@@ -52,7 +52,7 @@ fun AppNavigation(navController: NavHostController) {
         composable(route = Screen.SignUp.route) {
             SignUpScreen(
                 onSignUpSuccess = {
-                    navController.navigate(Screen.TwoFactorAuth.route) {
+                    navController.navigate(BottomNavItem.Home.route) {
                         popUpTo(Screen.SignUp.route) { inclusive = true }
                         popUpTo(Screen.Login.route) { inclusive = true }
                     }
@@ -63,16 +63,7 @@ fun AppNavigation(navController: NavHostController) {
             )
         }
 
-        // Two Factor Auth Screen
-        composable(route = Screen.TwoFactorAuth.route) {
-            TwoFactorAuthScreen(
-                onVerificationSuccess = {
-                    navController.navigate(BottomNavItem.Home.route) {
-                        popUpTo(Screen.TwoFactorAuth.route) { inclusive = true }
-                    }
-                }
-            )
-        }
+
         
         // Main Screen with Bottom Navigation - Home Tab
         composable(route = BottomNavItem.Home.route) {
@@ -177,6 +168,24 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 onBookNow = {
                     // TODO: Implement booking functionality
+                }
+            )
+        }
+        
+        // Food Detail Screen (Full Screen - No Bottom Nav)
+        composable(
+            route = Screen.FoodDetail.route,
+            arguments = listOf(
+                navArgument("foodId") {
+                    type = NavType.IntType
+                }
+            )
+        ) { backStackEntry ->
+            val foodId = backStackEntry.arguments?.getInt("foodId") ?: 0
+            FoodDetailScreen(
+                foodId = foodId,
+                onBackClick = {
+                    navController.popBackStack()
                 }
             )
         }

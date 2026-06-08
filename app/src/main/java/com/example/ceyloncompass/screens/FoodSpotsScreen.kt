@@ -9,7 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -24,7 +24,8 @@ import com.example.ceyloncompass.model.FoodSpot
 
 @Composable
 fun FoodSpotsScreen(
-    paddingValues: PaddingValues = PaddingValues(0.dp)
+    paddingValues: PaddingValues = PaddingValues(0.dp),
+    onFoodClick: (Int) -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -66,7 +67,10 @@ fun FoodSpotsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(FakeData.foodSpots) { foodSpot ->
-                FoodSpotCard(foodSpot = foodSpot)
+                FoodSpotCard(
+                    foodSpot = foodSpot,
+                    onFoodClick = onFoodClick
+                )
             }
         }
     }
@@ -74,12 +78,13 @@ fun FoodSpotsScreen(
 
 @Composable
 fun FoodSpotCard(
-    foodSpot: FoodSpot
+    foodSpot: FoodSpot,
+    onFoodClick: (Int) -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { /* TODO: Navigate to food detail */ },
+            .clickable { onFoodClick(foodSpot.id) },
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
@@ -111,22 +116,6 @@ fun FoodSpotCard(
                         )
                 )
 
-                // Price Range Badge
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(12.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.tertiary
-                ) {
-                    Text(
-                        text = foodSpot.priceRange,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                }
 
                 // Rating
                 Row(

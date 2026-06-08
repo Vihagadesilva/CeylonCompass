@@ -2,6 +2,7 @@ package com.example.ceyloncompass.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.foundation.layout.padding
@@ -48,21 +49,28 @@ fun MainScreen(
     
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(
+            ExtendedFloatingActionButton(
                 onClick = {
                     val intent = Intent(Intent.ACTION_DIAL).apply {
-                        data = Uri.parse("tel:1912") // 1912 is Sri Lanka Tourist Police
+                        data = "tel:1912".toUri() // 1912 is Sri Lanka Tourist Police
                     }
                     context.startActivity(intent)
                 },
                 containerColor = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Call,
-                    contentDescription = "Emergency Tourist Police"
-                )
-            }
+                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Default.Call,
+                        contentDescription = "Emergency Tourist Police"
+                    )
+                },
+                text = {
+                    Text(
+                        text = "SOS",
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            )
         },
         bottomBar = {
             NavigationBar(
@@ -92,7 +100,7 @@ fun MainScreen(
                             navController.navigate(item.route) {
                                 // Pop up to the start destination of the graph to
                                 // avoid building up a large stack of destinations
-                                popUpTo(navController.graph.findStartDestination().id) {
+                                popUpTo(BottomNavItem.Home.route) {
                                     saveState = true
                                 }
                                 // Avoid multiple copies of the same destination
@@ -137,7 +145,10 @@ fun MainScreen(
 
                 BottomNavItem.Food.route -> {
                     FoodSpotsScreen(
-                        paddingValues = paddingValues
+                        paddingValues = paddingValues,
+                        onFoodClick = { foodId ->
+                            navController.navigate(com.example.ceyloncompass.navigation.Screen.FoodDetail.createRoute(foodId))
+                        }
                     )
                 }
 
@@ -157,6 +168,15 @@ fun MainScreen(
                         paddingValues = paddingValues,
                         onNavigateToLogin = {
                             navController.navigate(com.example.ceyloncompass.navigation.Screen.Login.route)
+                        },
+                        onNavigateToSavedPlaces = {
+                            navController.navigate(BottomNavItem.Saved.route) {
+                                popUpTo(BottomNavItem.Home.route) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
                         }
                     )
                 }
@@ -199,3 +219,5 @@ fun MainScreen(
         }
     }
 }
+
+

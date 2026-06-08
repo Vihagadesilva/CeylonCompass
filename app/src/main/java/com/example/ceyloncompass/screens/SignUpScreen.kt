@@ -206,7 +206,17 @@ fun SignUpScreen(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next)
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black, 
+                            unfocusedTextColor = Color.Black,
+                            focusedLabelColor = Color.DarkGray,
+                            unfocusedLabelColor = Color.Gray,
+                            focusedLeadingIconColor = Color(0xFF00A693),
+                            unfocusedLeadingIconColor = Color.Gray,
+                            cursorColor = Color(0xFF00A693),
+                            focusedBorderColor = Color(0xFF00A693)
+                        )
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -220,7 +230,17 @@ fun SignUpScreen(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next)
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black, 
+                            unfocusedTextColor = Color.Black,
+                            focusedLabelColor = Color.DarkGray,
+                            unfocusedLabelColor = Color.Gray,
+                            focusedLeadingIconColor = Color(0xFF00A693),
+                            unfocusedLeadingIconColor = Color.Gray,
+                            cursorColor = Color(0xFF00A693),
+                            focusedBorderColor = Color(0xFF00A693)
+                        )
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
@@ -235,7 +255,17 @@ fun SignUpScreen(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done)
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black, 
+                            unfocusedTextColor = Color.Black,
+                            focusedLabelColor = Color.DarkGray,
+                            unfocusedLabelColor = Color.Gray,
+                            focusedLeadingIconColor = Color(0xFF00A693),
+                            unfocusedLeadingIconColor = Color.Gray,
+                            cursorColor = Color(0xFF00A693),
+                            focusedBorderColor = Color(0xFF00A693)
+                        )
                     )
 
                     Spacer(modifier = Modifier.height(32.dp))
@@ -251,9 +281,23 @@ fun SignUpScreen(
                                             val user = task.result?.user
                                             val profileUpdates = UserProfileChangeRequest.Builder()
                                                 .setDisplayName(name)
-                                            if (profileImageUri != null) {
-                                                profileUpdates.setPhotoUri(profileImageUri)
+                                                
+                                            val sharedPrefs = context.getSharedPreferences("profile_prefs", Context.MODE_PRIVATE)
+                                            var finalUri = profileImageUri
+                                            
+                                            if (profileImageBitmap != null && user != null) {
+                                                val file = java.io.File(context.cacheDir, "profile_${user.uid}.jpg")
+                                                file.outputStream().use { out ->
+                                                    profileImageBitmap!!.compress(android.graphics.Bitmap.CompressFormat.JPEG, 100, out)
+                                                }
+                                                finalUri = Uri.fromFile(file)
                                             }
+                                            
+                                            if (finalUri != null && user != null) {
+                                                profileUpdates.setPhotoUri(finalUri)
+                                                sharedPrefs.edit().putString("profile_photo_uri_${user.uid}", finalUri.toString()).apply()
+                                            }
+                                            
                                             user?.updateProfile(profileUpdates.build())?.addOnCompleteListener {
                                                 isRegistering = false
                                                 onSignUpSuccess()

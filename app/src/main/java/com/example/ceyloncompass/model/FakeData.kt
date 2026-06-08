@@ -13,7 +13,9 @@ object FakeData {
             location = "Matale District, Central Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/sigiriya",
             rating = 4.8,
-            category = "Heritage"
+            category = "Heritage",
+            latitude = 7.9570,
+            longitude = 80.7603
         ),
         TravelPlace(
             id = 2,
@@ -25,7 +27,9 @@ object FakeData {
             location = "Ella, Uva Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/ella_rock",
             rating = 4.6,
-            category = "Heritage"
+            category = "Heritage",
+            latitude = 6.8667,
+            longitude = 81.0466
         ),
         TravelPlace(
             id = 3,
@@ -37,7 +41,9 @@ object FakeData {
             location = "Mirissa, Southern Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/mirissa_beach",
             rating = 4.7,
-            category = "Beaches"
+            category = "Beaches",
+            latitude = 5.9483,
+            longitude = 80.4716
         ),
         TravelPlace(
             id = 4,
@@ -49,7 +55,9 @@ object FakeData {
             location = "Galle, Southern Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/galle_fort",
             rating = 4.9,
-            category = "Heritage"
+            category = "Heritage",
+            latitude = 6.0328,
+            longitude = 80.2168
         ),
         TravelPlace(
             id = 5,
@@ -61,7 +69,9 @@ object FakeData {
             location = "Southern Province & Uva Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/yala_national",
             rating = 4.7,
-            category = "Wildlife"
+            category = "Wildlife",
+            latitude = 6.3758,
+            longitude = 81.5204
         ),
         TravelPlace(
             id = 6,
@@ -73,7 +83,9 @@ object FakeData {
             location = "Galle District, Southern Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/unawatuna_beach",
             rating = 4.5,
-            category = "Beaches"
+            category = "Beaches",
+            latitude = 6.0123,
+            longitude = 80.2464
         ),
         TravelPlace(
             id = 7,
@@ -85,7 +97,9 @@ object FakeData {
             location = "Sabaragamuwa and Uva Provinces",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/udawalawe_national",
             rating = 4.6,
-            category = "Wildlife"
+            category = "Wildlife",
+            latitude = 6.4355,
+            longitude = 80.8876
         ),
         TravelPlace(
             id = 8,
@@ -97,14 +111,16 @@ object FakeData {
             location = "Ampara District, Eastern Province",
             imageUrl = "android.resource://com.example.ceyloncompass/drawable/arugam_bay",
             rating = 4.8,
-            category = "Beaches"
+            category = "Beaches",
+            latitude = 6.8406,
+            longitude = 81.8262
         ),
         TravelPlace(
             id = 9,
             name = "Cinnamon Grand Colombo",
             description = "A luxury 5-star hotel offering premium accommodation, multiple dining options, and an award-winning spa.",
             location = "Colombo",
-            imageUrl = "android.resource://com.example.ceyloncompass/drawable/ella_rock",
+            imageUrl = "https://picsum.photos/seed/cinnamongrand/800/600",
             rating = 4.7,
             category = "Accommodation",
             latitude = 6.9172,
@@ -115,16 +131,57 @@ object FakeData {
             name = "Heritance Kandalama",
             description = "An eco-friendly hotel designed by Geoffrey Bawa, blending seamlessly into the surrounding jungle and overlooking the Sigiriya rock.",
             location = "Dambulla",
-            imageUrl = "android.resource://com.example.ceyloncompass/drawable/sigiriya",
+            imageUrl = "https://picsum.photos/seed/heritancekandalama/800/600",
             rating = 4.8,
             category = "Accommodation",
             latitude = 7.8860,
             longitude = 80.7077
+        ),
+        TravelPlace(
+            id = 11,
+            name = "Ministry of Crab",
+            description = "A world-renowned restaurant located in the historic Dutch Hospital complex, famous for serving Sri Lanka's iconic lagoon crabs.",
+            location = "Colombo",
+            imageUrl = "android.resource://com.example.ceyloncompass/drawable/ministry_of_crabs",
+            rating = 4.5,
+            category = "Food",
+            latitude = 6.9333,
+            longitude = 79.8433
+        ),
+        TravelPlace(
+            id = 12,
+            name = "Shangri-La Colombo",
+            description = "A luxurious 5-star hotel in the heart of the city, offering stunning views of the Indian Ocean, premium dining, and world-class amenities.",
+            location = "Colombo",
+            imageUrl = "https://picsum.photos/seed/shangrilacolombo/800/600",
+            rating = 4.9,
+            category = "Accommodation",
+            latitude = 6.9288,
+            longitude = 79.8430
         )
     )
 
     fun getPlaceById(id: Int): TravelPlace? {
-        return sriLankanPlaces.find { it.id == id }
+        val place = sriLankanPlaces.find { it.id == id }
+        if (place != null) return place
+        
+        if (id > 100) {
+            val foodSpot = getFoodSpotById(id - 100)
+            if (foodSpot != null) {
+                return TravelPlace(
+                    id = foodSpot.id + 100,
+                    name = foodSpot.name,
+                    description = foodSpot.description,
+                    location = foodSpot.location,
+                    imageUrl = foodSpot.imageUrl,
+                    rating = foodSpot.rating,
+                    category = "Food",
+                    latitude = 0.0,
+                    longitude = 0.0
+                )
+            }
+        }
+        return null
     }
 
     fun getPlacesByCategory(category: String): List<TravelPlace> {

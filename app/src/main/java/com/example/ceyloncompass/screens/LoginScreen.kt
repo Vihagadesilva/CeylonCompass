@@ -12,6 +12,8 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -62,22 +64,14 @@ fun LoginScreen(
                 )
         )
 
-        // Skip button at top
-        TextButton(
-            onClick = onSkipLogin,
-            modifier = Modifier.align(Alignment.TopEnd).padding(16.dp)
-        ) {
-            Text("Skip", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-        }
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(60.dp))
             
             Text(text = "🇱🇰", fontSize = 64.sp, modifier = Modifier.padding(bottom = 8.dp))
             Text(text = "Ceylon Compass", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.padding(bottom = 8.dp))
@@ -105,7 +99,17 @@ fun LoginScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black, 
+                            unfocusedTextColor = Color.Black,
+                            focusedLabelColor = Color.DarkGray,
+                            unfocusedLabelColor = Color.Gray,
+                            focusedLeadingIconColor = Color(0xFF00A693),
+                            unfocusedLeadingIconColor = Color.Gray,
+                            cursorColor = Color(0xFF00A693),
+                            focusedBorderColor = Color(0xFF00A693)
+                        )
                     )
 
                     // Password Field
@@ -130,14 +134,37 @@ fun LoginScreen(
                         ),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.Black, 
+                            unfocusedTextColor = Color.Black,
+                            focusedLabelColor = Color.DarkGray,
+                            unfocusedLabelColor = Color.Gray,
+                            focusedLeadingIconColor = Color(0xFF00A693),
+                            unfocusedLeadingIconColor = Color.Gray,
+                            cursorColor = Color(0xFF00A693),
+                            focusedBorderColor = Color(0xFF00A693)
+                        )
                     )
 
                     Text(
                         text = "Forgot Password?",
                         color = Color(0xFF00A693),
                         fontSize = 14.sp,
-                        modifier = Modifier.align(Alignment.End).padding(bottom = 24.dp).clickable { /* TODO */ },
+                        modifier = Modifier.align(Alignment.End).padding(bottom = 24.dp).clickable { 
+                            if (email.isNotBlank()) {
+                                FirebaseAuth.getInstance().sendPasswordResetEmail(email)
+                                    .addOnCompleteListener { task ->
+                                        if (task.isSuccessful) {
+                                            Toast.makeText(context, "Password reset email sent!", Toast.LENGTH_LONG).show()
+                                        } else {
+                                            Toast.makeText(context, "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                                        }
+                                    }
+                            } else {
+                                Toast.makeText(context, "Please enter your email first.", Toast.LENGTH_SHORT).show()
+                            }
+                        },
                         fontWeight = FontWeight.Medium
                     )
 
@@ -211,6 +238,17 @@ fun LoginScreen(
                     }
                 }
             }
+        }
+
+        // Skip button at top (Moved here so it's on top of the scrollable column)
+        TextButton(
+            onClick = onSkipLogin,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .systemBarsPadding()
+                .padding(top = 8.dp, end = 16.dp)
+        ) {
+            Text("Skip", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
